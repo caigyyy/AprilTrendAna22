@@ -1,13 +1,16 @@
 package com.example.apriltrendana.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -27,6 +30,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -49,71 +53,88 @@ fun LoginScreen(
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
 
-    Column(modifier = modifier.fillMaxSize()) {
-        IconButton(onClick = onClose) {
-            Icon(Icons.Default.Close, contentDescription = "Close")
-        }
+    Box(modifier = modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
-                .weight(1f)
+                .fillMaxSize()
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.Center,
         ) {
-            Text("Welcome back", style = MaterialTheme.typography.headlineMedium)
-            OutlinedTextField(
-                value = ui.email,
-                onValueChange = viewModel::onEmailChange,
+            Column(
                 modifier = Modifier.fillMaxWidth(),
-                label = { Text("Email") },
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
-                isError = ui.emailError != null,
-                supportingText = { ui.emailError?.let { Text(it) } },
-            )
-            OutlinedTextField(
-                value = ui.password,
-                onValueChange = viewModel::onPasswordChange,
-                modifier = Modifier.fillMaxWidth(),
-                label = { Text("Password") },
-                singleLine = true,
-                visualTransformation = PasswordVisualTransformation(),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                isError = ui.passwordError != null,
-                supportingText = { ui.passwordError?.let { Text(it) } },
-            )
-            TextButton(
-                onClick = {
-                    scope.launch {
-                        snackbar.showSnackbar("Mock flow: a reset link would land in your inbox.")
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text("Welcome back", style = MaterialTheme.typography.headlineMedium)
+                OutlinedTextField(
+                    value = ui.email,
+                    onValueChange = viewModel::onEmailChange,
+                    modifier = Modifier.fillMaxWidth(),
+                    label = { Text("Email") },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+                    isError = ui.emailError != null,
+                    supportingText = { ui.emailError?.let { Text(it) } },
+                )
+                OutlinedTextField(
+                    value = ui.password,
+                    onValueChange = viewModel::onPasswordChange,
+                    modifier = Modifier.fillMaxWidth(),
+                    label = { Text("Password") },
+                    singleLine = true,
+                    visualTransformation = PasswordVisualTransformation(),
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                    isError = ui.passwordError != null,
+                    supportingText = { ui.passwordError?.let { Text(it) } },
+                )
+                TextButton(
+                    onClick = {
+                        scope.launch {
+                            snackbar.showSnackbar("Mock flow: a reset link would land in your inbox.")
+                        }
+                    },
+                    modifier = Modifier.align(Alignment.CenterHorizontally),
+                ) {
+                    Text("Forgotten Password?")
+                }
+                ui.formError?.let {
+                    Text(it, color = MaterialTheme.colorScheme.error)
+                }
+                Spacer(modifier = Modifier.height(8.dp))
+                Button(
+                    onClick = { viewModel.submit(onSuccess) },
+                    modifier = Modifier.fillMaxWidth(),
+                    enabled = !ui.isLoading,
+                ) {
+                    if (ui.isLoading) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(24.dp),
+                            strokeWidth = 2.dp,
+                        )
+                    } else {
+                        Text("Log In")
                     }
-                },
-            ) {
-                Text("Forgotten Password?")
-            }
-            ui.formError?.let {
-                Text(it, color = MaterialTheme.colorScheme.error)
-            }
-            Spacer(modifier = Modifier.height(8.dp))
-            Button(
-                onClick = { viewModel.submit(onSuccess) },
-                modifier = Modifier.fillMaxWidth(),
-                enabled = !ui.isLoading,
-            ) {
-                if (ui.isLoading) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(24.dp),
-                        strokeWidth = 2.dp,
-                    )
-                } else {
-                    Text("Log In")
+                }
+                TextButton(onClick = onGoSignUp, modifier = Modifier.fillMaxWidth()) {
+                    Text("Don't have an account? Sign Up")
                 }
             }
-            TextButton(onClick = onGoSignUp, modifier = Modifier.fillMaxWidth()) {
-                Text("Don't have an account? Sign Up")
-            }
         }
-        SnackbarHost(hostState = snackbar)
+        IconButton(
+            onClick = onClose,
+            modifier = Modifier
+                .align(Alignment.TopStart)
+                .statusBarsPadding()
+                .padding(start = 4.dp, top = 32.dp),
+        ) {
+            Icon(Icons.Default.Close, contentDescription = "Close")
+        }
+        SnackbarHost(
+            hostState = snackbar,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .navigationBarsPadding(),
+        )
     }
 }
 

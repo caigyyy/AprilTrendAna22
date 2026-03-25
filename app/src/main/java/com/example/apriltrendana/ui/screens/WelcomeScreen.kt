@@ -1,12 +1,13 @@
 package com.example.apriltrendana.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
@@ -30,39 +31,43 @@ fun WelcomeScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
+            .statusBarsPadding()
+            .navigationBarsPadding()
             .padding(horizontal = 24.dp),
-        verticalArrangement = Arrangement.SpaceBetween,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Spacer(modifier = Modifier.height(48.dp))
-        TrendAnaLogoRow(modifier = Modifier.padding(top = 32.dp))
-        Spacer(modifier = Modifier.weight(1f))
-        Column(
+        TrendAnaLogoRow()
+        Box(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(bottom = 32.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+                .weight(1f)
+                .fillMaxWidth(),
+            contentAlignment = Alignment.Center,
         ) {
-            Button(
-                onClick = onLogIn,
+            Column(
                 modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Text("Log In")
-            }
-            Button(
-                onClick = onSignUp,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Text("Sign Up")
-            }
-            OutlinedButton(
-                onClick = onGuest,
-                modifier = Modifier.fillMaxWidth(),
-                colors = ButtonDefaults.outlinedButtonColors(
-                    contentColor = MaterialTheme.colorScheme.primary,
-                ),
-            ) {
-                Text("Continue as Guest")
+                Button(
+                    onClick = onLogIn,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text("Log In")
+                }
+                Button(
+                    onClick = onSignUp,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text("Sign Up")
+                }
+                OutlinedButton(
+                    onClick = onGuest,
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = ButtonDefaults.outlinedButtonColors(
+                        contentColor = MaterialTheme.colorScheme.primary,
+                    ),
+                ) {
+                    Text("Continue as Guest")
+                }
             }
         }
     }

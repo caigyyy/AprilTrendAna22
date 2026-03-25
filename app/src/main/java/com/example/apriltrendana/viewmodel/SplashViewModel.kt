@@ -26,8 +26,9 @@ class SplashViewModel(
         viewModelScope.launch {
             delay(1_200)
             val session = sessionRepository.session.first()
+            // Only signed-in users skip Welcome. Guests still see Log In / Sign Up on each launch.
             _destination.value =
-                if (session.canUseApp) SplashDestination.Main else SplashDestination.Welcome
+                if (session.isAuthenticated) SplashDestination.Main else SplashDestination.Welcome
         }
     }
 }
